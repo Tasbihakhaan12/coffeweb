@@ -1,0 +1,458 @@
+/* Root Variables */
+:root {
+  --primary-color: #8b2801;
+  --dark-coffee: #2c1500;
+  --darker-coffee: #1a0c00;
+  --cream: #f4dfc8;
+  --light-bg: #fff8f0;
+  --accent: #d4a574;
+}
+
+/* Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--dark-coffee);
+  background-color: var(--light-bg);
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+.logo-font {
+  font-family: "Playfair Display", serif;
+}
+
+.text-coffee {
+  color: var(--dark-coffee);
+}
+.text-roast {
+  color: var(--primary-color);
+}
+.text-accent {
+  color: var(--primary-color);
+}
+.bg-coffee {
+  background-color: var(--dark-coffee) !important;
+}
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+/* Navigation Icons */
+.nav-icon {
+  font-size: 1.25rem;
+  color: #fff;
+  transition: 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0 5px;
+}
+.nav-icon:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.nav-icon .badge {
+  font-size: 0.65rem;
+  padding: 0.25em 0.5em;
+}
+
+/* Hero Section */
+.hero-section {
+  height: 90vh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* About video start */
+.about-video-section {
+  background-color: #343333; /* fallback background */
+  color: white;
+}
+
+.text-accent {
+  color: #fdb568; /* accent color */
+}
+
+.video-wrapper {
+  width: 100%;
+  height: 400px; /* fixed height for video on desktop */
+}
+
+@media (min-width: 992px) {
+  .video-wrapper {
+    height: 500px; /* taller on large screens */
+  }
+}
+
+.video-wrapper video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.z-1 {
+  z-index: 1;
+}
+
+/* Product Cards & Actions */
+.menu-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 1.5rem !important;
+  overflow: hidden;
+  background: #fff;
+}
+.product-actions {
+  position: absolute;
+  top: 20px;
+  right: -60px; /* Hide initially */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+  transition: 0.4s ease;
+}
+.menu-card:hover .product-actions {
+  right: 20px; /* Slide in on hover */
+}
+.btn-action {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--dark-coffee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+  border: none;
+  font-size: 1.1rem;
+}
+.btn-action:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.menu-img {
+  height: 280px;
+  object-fit: cover;
+  transition: 0.6s ease;
+}
+.menu-card:hover .menu-img {
+  transform: scale(1.1);
+}
+
+/* Buttons */
+.btn-roast {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  transition: 0.3s;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+.btn-roast:hover {
+  background-color: #a93601;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(139, 40, 1, 0.3);
+}
+.btn-outline-roast {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 50px;
+  transition: 0.3s;
+}
+.btn-outline-roast:hover,
+.btn-check:checked + .btn-outline-roast {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+/* Offcanvas Custom */
+.offcanvas {
+  background-color: var(--light-bg);
+  border-left: none;
+}
+.offcanvas-header {
+  height: 80px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Filtering CSS */
+.btn-filter {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--dark-coffee);
+  border-radius: 50px;
+  padding: 10px 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-filter:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+#filter-all:checked ~ #menu .label-filter-all,
+#filter-coffee:checked ~ #menu .label-filter-coffee,
+#filter-iced:checked ~ #menu .label-filter-iced,
+#filter-pastry:checked ~ #menu .label-filter-pastry {
+  background-color: var(--primary-color) !important;
+  color: #fff !important;
+  border-color: var(--primary-color) !important;
+}
+
+#filter-coffee:checked ~ #menu .menu-item:not(.coffee),
+#filter-iced:checked ~ #menu .menu-item:not(.iced),
+#filter-pastry:checked ~ #menu .menu-item:not(.pastry) {
+  display: none;
+}
+
+/* Contact Styles */
+.contact-info-card {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Footer Socials */
+.social-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.social-icon:hover {
+  background: var(--primary-color) !important;
+  color: #fff !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-5px) rotate(360deg);
+}
+.social-icon.sm {
+  width: 36px;
+  height: 36px;
+  font-size: 0.9rem;
+}
+
+/* Footer Links */
+.footer-links li {
+  margin-bottom: 12px;
+}
+.footer-links a {
+  color: #adb5bd;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 0.95rem;
+}
+.footer-links a:hover {
+  color: var(--accent);
+  padding-left: 8px;
+}
+
+/* Section Title decoration */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--primary-color);
+  margin: 15px auto;
+}
+.section-title-white::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin: 15px auto;
+}
+.section-title-accent::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 15px;
+}
+
+/* Newsletter */
+.newsletter-form .form-control {
+  border-radius: 50px 0 0 50px;
+}
+.newsletter-form .btn {
+  border-radius: 0 50px 50px 0;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+  .hero-section {
+    height: 70vh;
+  }
+  .display-1 {
+    font-size: 3.5rem;
+  }
+  .about-video-section {
+    text-align: center;
+  }
+  .section-title-accent::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    height: 60vh;
+  }
+  .display-1 {
+    font-size: 2.8rem;
+  }
+}
+
+/* Ultra Small Devices (Phones < 480px) */
+@media (max-width: 480px) {
+  html {
+    font-size: 55%;
+  }
+
+  .navbar-brand {
+    font-size: 1.6rem;
+  }
+
+  .hero-section {
+    height: 55vh;
+    background-attachment: scroll;
+  }
+
+  .display-1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .lead {
+    font-size: 1rem !important;
+  }
+
+  .btn-roast {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+
+  .menu-img {
+    height: 200px;
+  }
+
+  .product-actions {
+    top: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .btn-action {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .video-wrapper {
+    height: 260px;
+  }
+
+  .contact-info-card,
+  #contactForm {
+    padding: 20px !important;
+  }
+
+  footer h3 {
+    font-size: 1.8rem;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Small Devices (Mobiles < 768px) */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 60vh;
+    background-position: center;
+  }
+
+  .menu-card {
+    border-radius: 1.2rem;
+  }
+
+  .menu-img {
+    height: 230px;
+  }
+
+  .video-wrapper {
+    height: 300px;
+  }
+
+  .offcanvas {
+    width: 100% !important;
+  }
+
+  .modal-dialog {
+    margin: 10px;
+  }
+}
+
+/* Tablets (768px - 991px) */
+@media (max-width: 991px) {
+  .navbar-nav {
+    gap: 10px;
+  }
+
+  .hero-section {
+    height: 65vh;
+  }
+
+  .display-1 {
+    font-size: 3rem;
+  }
+
+  .video-wrapper {
+    height: 360px;
+  }
+}
+
+/* Extra Layout Fixes */
+.menu-item {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Better touch targets for mobile */
+@media (hover: none) {
+  .menu-card:hover .product-actions {
+    right: 12px;
+  }
+}
